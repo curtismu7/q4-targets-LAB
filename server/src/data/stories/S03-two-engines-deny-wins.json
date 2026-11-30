@@ -1,0 +1,8 @@
+{
+  "id": "S03",
+  "target": "opa",
+  "title": "Open Policy Agent beside native policy",
+  "goal": "For {{castBrand}}, {{castOwner}} already writes some policy for Open Policy Agent and wants it to decide beside the native policy, not instead of it.",
+  "obstacle": "In this story, two engines will sometimes disagree, and a disagreement with no stated rule is an outage waiting to happen.",
+  "control": "The target: an alternate engine alongside native policy. In this preview two small rule lists decide the same request and the lab states one rule for a disagreement: a deny from either engine wins. That combining rule is the lab's own."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "S05",
+  "target": "edr",
+  "title": "EDR and endpoint-management context in a decision",
+  "goal": "For {{castBrand}}, {{castApp}} runs on laptops that {{castOwner}} manages with an EDR and an endpoint-management tool.",
+  "obstacle": "In this story, identity and policy say yes while the device was isolated an hour ago, and the decision does not know it.",
+  "control": "The target: bring device and process context from those tools into the decision. In this preview four invented devices and three invented processes join the decision, and the same request is allowed or refused by the context."
+}

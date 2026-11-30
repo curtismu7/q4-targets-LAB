@@ -1,0 +1,8 @@
+{
+  "id": "S01",
+  "target": "jit",
+  "title": "AgentCard JIT brokering: a grant that ends",
+  "goal": "For {{castBrand}}, {{castApp}} needs one capability of a peer agent for one task and should not keep that access afterwards.",
+  "obstacle": "In this story, a standing permission to the peer would stay open long after the task is done, and nobody remembers to close it.",
+  "control": "The target: a time-bound grant to that one capability. In this preview a grant of 60 s is used, then the lab clock moves past it and the same call is refused. The grant, the clock and the codes are the lab's own."
+}

@@ -1,0 +1,221 @@
+{
+  "schema": "diagram-studio/1",
+  "id": "q4-targets",
+  "title": "Seven Q4 2026 targets beside one gateway decision (previews, not shipped)",
+  "lede": "The 2026-11-23 deck lists seven items as coming in Q4 2026 and calls them targets, not commitments. This is where each would sit beside a gateway decision. Every box on the right is a target, not shipped; every name and rule behind it in this lab is invented. UNVERIFIED: nothing here ran against a product.",
+  "groups": {
+    "caller": {
+      "label": "Caller",
+      "color": "dark"
+    },
+    "gw": {
+      "label": "Gateway (lab preview)",
+      "color": "red"
+    },
+    "target": {
+      "label": "Q4 2026 target (not shipped)",
+      "color": "blue"
+    }
+  },
+  "nodes": [
+    {
+      "id": "agent",
+      "group": "caller",
+      "label": "An agent or client",
+      "sub": [
+        "Sends a request to the gateway",
+        "Lab: invented caller"
+      ],
+      "x": 0,
+      "y": 330
+    },
+    {
+      "id": "gw",
+      "group": "gw",
+      "label": "Gateway decision",
+      "sub": [
+        "Where the seven targets would plug in",
+        "Lab preview: not a product"
+      ],
+      "x": 520,
+      "y": 330
+    },
+    {
+      "id": "peer",
+      "group": "target",
+      "label": "Peer agent (AgentCard)",
+      "sub": [
+        "Target 1: a time-bound grant to one capability",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 0
+    },
+    {
+      "id": "vault",
+      "group": "target",
+      "label": "Customer's own vault",
+      "sub": [
+        "Target 2: credential fetched at request time",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 120
+    },
+    {
+      "id": "opa",
+      "group": "target",
+      "label": "Alternate policy engine",
+      "sub": [
+        "Target 3: Open Policy Agent beside native policy",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 240
+    },
+    {
+      "id": "cloud",
+      "group": "target",
+      "label": "Cloud agent platforms",
+      "sub": [
+        "Target 4: per-instance inventory, more control depth",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 360
+    },
+    {
+      "id": "edr",
+      "group": "target",
+      "label": "EDR and endpoint tools",
+      "sub": [
+        "Target 5: device and process context",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 480
+    },
+    {
+      "id": "gql",
+      "group": "target",
+      "label": "GraphQL service",
+      "sub": [
+        "Target 6: authorize the operation, not the endpoint",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 600
+    },
+    {
+      "id": "media",
+      "group": "target",
+      "label": "Voice and image reader",
+      "sub": [
+        "Target 7: inspect transcribed speech and image text",
+        "Target, not shipped"
+      ],
+      "x": 1060,
+      "y": 720
+    }
+  ],
+  "edges": [
+    {
+      "source": "agent",
+      "target": "gw",
+      "label": "1 request"
+    },
+    {
+      "source": "gw",
+      "target": "peer",
+      "label": "2 grant for one capability, with an end time"
+    },
+    {
+      "source": "gw",
+      "target": "vault",
+      "label": "3 fetch the credential now"
+    },
+    {
+      "source": "gw",
+      "target": "opa",
+      "label": "4 ask the second engine"
+    },
+    {
+      "source": "gw",
+      "target": "cloud",
+      "label": "5 look up the instance"
+    },
+    {
+      "source": "gw",
+      "target": "edr",
+      "label": "6 read device and process context"
+    },
+    {
+      "source": "gw",
+      "target": "gql",
+      "label": "7 read the operation inside the request"
+    },
+    {
+      "source": "gw",
+      "target": "media",
+      "label": "8 inspect the extracted text"
+    }
+  ],
+  "steps": [
+    {
+      "title": "A request arrives",
+      "what": "Every target is shown as something that would sit beside this one gateway decision. Nothing here is shipped: the deck calls these seven items targets, not commitments.",
+      "edges": [
+        0
+      ]
+    },
+    {
+      "title": "Target 1: AgentCard JIT brokering",
+      "what": "The gateway would hand the agent a time-bound grant to one capability of a peer. When the end time passes, the same call is refused. The lengths and codes are the lab's own.",
+      "edges": [
+        1
+      ]
+    },
+    {
+      "title": "Target 2: credentials from your own vault",
+      "what": "The gateway would ask the customer's vault for the backend or provider credential when the request arrives, use it once and keep nothing. The stand-in vault and the fingerprint are the lab's own.",
+      "edges": [
+        2
+      ]
+    },
+    {
+      "title": "Target 3: Open Policy Agent",
+      "what": "A second policy engine would decide beside native policy. The lab states one combining rule, a deny from either wins; that rule is the lab's own, UNVERIFIED.",
+      "edges": [
+        3
+      ]
+    },
+    {
+      "title": "Target 4: deeper cloud agent coverage",
+      "what": "Individual instances would be inventoried and more of the control ladder would be reachable on each provider. The providers, instances and depths are invented.",
+      "edges": [
+        4
+      ]
+    },
+    {
+      "title": "Target 5: EDR and endpoint-management integration",
+      "what": "Device and process context from the customer's existing tools would join the decision. The devices, processes and rules are invented.",
+      "edges": [
+        5
+      ]
+    },
+    {
+      "title": "Target 6: GraphQL-aware authorization",
+      "what": "The operation inside a GraphQL request would be authorized, not only the endpoint it arrives at. The toy reader and its rules are the lab's own.",
+      "edges": [
+        6
+      ]
+    },
+    {
+      "title": "Target 7: voice and image content inspection",
+      "what": "Transcribed speech and text recovered from images or documents would be inspected like typed text. The lab starts from text; no audio or image is processed.",
+      "edges": [
+        7
+      ]
+    }
+  ]
+}

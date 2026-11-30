@@ -1,0 +1,8 @@
+{
+  "id": "S06",
+  "target": "graphql",
+  "title": "GraphQL-aware authorization: one endpoint, two operations",
+  "goal": "For {{castBrand}}, {{castApp}} talks to one GraphQL endpoint for both reading bookings and cancelling them.",
+  "obstacle": "In this story, a rule that sees only the endpoint cannot tell a read from a cancellation.",
+  "control": "The target: authorize the operation, not only the endpoint. In this preview a toy reader finds the operation type and the lab's rule allows the query and refuses the mutation. The reader is not a GraphQL parser."
+}

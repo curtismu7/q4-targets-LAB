@@ -1,0 +1,27 @@
+{
+  "name": "q4-targets-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Q4 Targets LAB: the seven Q4 2026 roadmap targets of the Agentic Privilege deck, previewed as MOCK scenarios with invented data. Targets, not shipped; every mechanic is the lab's own and UNVERIFIED. Mock only: no product exists to call.",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "npm start -w server",
+    "build": "npm run build -w web",
+    "test": "npm test -w server && npm test -w web && node --test scripts/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "reset": "node scripts/reset.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "content-pack": "node scripts/build-content-pack.mjs && node scripts/validate-content-pack.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

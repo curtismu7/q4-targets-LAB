@@ -1,0 +1,8 @@
+{
+  "id": "S02",
+  "target": "vault",
+  "title": "Credentials from your own vault: fetched, used, forgotten",
+  "goal": "For {{castBrand}}, {{castOwner}} keeps backend credentials in the company's own vault and does not want {{castKey}} to carry a copy of each one.",
+  "obstacle": "In this story, every credential the gateway kept would be one more place to protect, rotate and audit.",
+  "control": "The target: fetch the credential from the customer's vault when the request arrives and use it for that call. In this preview a stand-in vault answers, the page shows only a fingerprint, and the lab checks that its own state never held the value."
+}

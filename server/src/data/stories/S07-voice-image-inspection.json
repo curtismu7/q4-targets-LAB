@@ -1,0 +1,8 @@
+{
+  "id": "S07",
+  "target": "inspect",
+  "title": "Voice and image content inspection",
+  "goal": "For {{castBrand}}, {{castApp}} will one day receive voice messages and photographed forms as well as typed text.",
+  "obstacle": "In this story, an instruction spoken or printed inside an image would go through unread if only typed text were inspected.",
+  "control": "The target: inspect transcribed speech and text recovered from images or documents. In this preview the lab starts from that text, and three small invented rules look at it with the extension off and on. No audio or image is processed."
+}

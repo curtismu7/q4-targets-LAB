@@ -1,0 +1,284 @@
+{
+  "schema": "demo-content-pack/1",
+  "id": "q4-targets-lab",
+  "title": "Q4 Targets LAB",
+  "version": "0.1.0",
+  "demo": {
+    "id": "q4-targets-lab",
+    "name": "Q4 Targets LAB",
+    "catalog": "D000",
+    "baseUrl": "http://localhost:7851",
+    "doctor": "/api/health",
+    "tags": [
+      "privilege",
+      "roadmap",
+      "simulated",
+      "mock-only"
+    ]
+  },
+  "glossary": [
+    {
+      "id": "target-not-shipped",
+      "term": "Target, not shipped",
+      "definition": "The 2026-11-23 deck lists seven items as coming in Q4 2026 and calls them targets, not commitments. Every card in this lab carries this chip: nothing here is shipped, and nothing ran against a product.",
+      "aliases": [
+        "targets, not commitments"
+      ]
+    },
+    {
+      "id": "agentcard-jit",
+      "term": "AgentCard JIT brokering",
+      "definition": "The target: time-bound grants to a peer agent's capability. In the lab a grant covers one capability of one invented peer and ends at its lab-clock time; the codes and lengths are the lab's own.",
+      "aliases": [
+        "JIT grant"
+      ]
+    },
+    {
+      "id": "own-vault",
+      "term": "Credentials from your own vault",
+      "definition": "The target: fetch backend and provider credentials at request time. In the lab a stand-in vault hands out a made-up value per fetch and the page shows only a fingerprint.",
+      "aliases": [
+        "vault fetch"
+      ]
+    },
+    {
+      "id": "opa-engine",
+      "term": "Open Policy Agent as an alternate engine",
+      "definition": "The target: an alternate policy engine alongside native policy. The lab's two rule lists are invented, the OPA-style one is not Rego, and a deny from either engine wins (the lab's own rule).",
+      "aliases": [
+        "OPA"
+      ]
+    },
+    {
+      "id": "cloud-coverage",
+      "term": "Deeper cloud agent coverage",
+      "definition": "The target: inventory individual instances and extend provider control depth. The lab uses twelve invented instances on three invented providers.",
+      "aliases": [
+        "per-instance inventory"
+      ]
+    },
+    {
+      "id": "device-context",
+      "term": "EDR and endpoint-management context",
+      "definition": "The target: device and process context from existing tools joins a decision. The lab's four devices, three processes and three rules are invented.",
+      "aliases": [
+        "EDR integration"
+      ]
+    },
+    {
+      "id": "graphql-operation",
+      "term": "GraphQL-aware authorization",
+      "definition": "The target: authorize operations rather than only the endpoint. The lab's reader is a toy, not a GraphQL parser; anything it cannot read is refused.",
+      "aliases": [
+        "operation-aware"
+      ]
+    },
+    {
+      "id": "voice-image-inspection",
+      "term": "Voice and image content inspection",
+      "definition": "The target: inspect transcribed speech and text recovered from images or documents. The lab processes no audio or image: it starts from text.",
+      "aliases": [
+        "speech and image text"
+      ]
+    },
+    {
+      "id": "lab-invented",
+      "term": "Lab-invented",
+      "definition": "Every rule, name, code, number and verdict on the cards is this lab's own invention, written so a room can see the idea. UNVERIFIED: nothing here ran against a product.",
+      "aliases": [
+        "UNVERIFIED"
+      ]
+    }
+  ],
+  "sources": [],
+  "cards": [
+    {
+      "id": "try-jit",
+      "label": "S01: AgentCard JIT brokering: a grant that ends",
+      "description": "The target: a time-bound grant to that one capability. In this preview a grant of 60 s is used, then the lab clock moves past it and the same call is refused. The grant, the clock and the codes are the lab's own.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/jit"
+      },
+      "terms": [
+        "target-not-shipped",
+        "agentcard-jit",
+        "lab-invented"
+      ],
+      "story": "S01"
+    },
+    {
+      "id": "try-vault",
+      "label": "S02: Credentials from your own vault: fetched, used, forgotten",
+      "description": "The target: fetch the credential from the customer's vault when the request arrives and use it for that call. In this preview a stand-in vault answers, the page shows only a fingerprint, and the lab checks that its own state never held the value.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/vault"
+      },
+      "terms": [
+        "target-not-shipped",
+        "own-vault",
+        "lab-invented"
+      ],
+      "story": "S02"
+    },
+    {
+      "id": "try-opa",
+      "label": "S03: Open Policy Agent beside native policy",
+      "description": "The target: an alternate engine alongside native policy. In this preview two small rule lists decide the same request and the lab states one rule for a disagreement: a deny from either engine wins. That combining rule is the lab's own.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/opa"
+      },
+      "terms": [
+        "target-not-shipped",
+        "opa-engine",
+        "lab-invented"
+      ],
+      "story": "S03"
+    },
+    {
+      "id": "try-cloud",
+      "label": "S04: Deeper cloud agent coverage",
+      "description": "The target: inventory individual instances and extend provider control depth. In this preview the same action is tried in a baseline view and a target view over twelve invented instances. The providers and depths are invented.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/cloud"
+      },
+      "terms": [
+        "target-not-shipped",
+        "cloud-coverage",
+        "lab-invented"
+      ],
+      "story": "S04"
+    },
+    {
+      "id": "try-edr",
+      "label": "S05: EDR and endpoint-management context in a decision",
+      "description": "The target: bring device and process context from those tools into the decision. In this preview four invented devices and three invented processes join the decision, and the same request is allowed or refused by the context.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/edr"
+      },
+      "terms": [
+        "target-not-shipped",
+        "device-context",
+        "lab-invented"
+      ],
+      "story": "S05"
+    },
+    {
+      "id": "try-graphql",
+      "label": "S06: GraphQL-aware authorization: one endpoint, two operations",
+      "description": "The target: authorize the operation, not only the endpoint. In this preview a toy reader finds the operation type and the lab's rule allows the query and refuses the mutation. The reader is not a GraphQL parser.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/graphql"
+      },
+      "terms": [
+        "target-not-shipped",
+        "graphql-operation",
+        "lab-invented"
+      ],
+      "story": "S06"
+    },
+    {
+      "id": "try-inspect",
+      "label": "S07: Voice and image content inspection",
+      "description": "The target: inspect transcribed speech and text recovered from images or documents. In this preview the lab starts from that text, and three small invented rules look at it with the extension off and on. No audio or image is processed.",
+      "group": "try-it",
+      "action": {
+        "type": "route",
+        "href": "/#targets/inspect"
+      },
+      "terms": [
+        "target-not-shipped",
+        "voice-image-inspection",
+        "lab-invented"
+      ],
+      "story": "S07"
+    },
+    {
+      "id": "concept-limits",
+      "label": "What the deck says and what the lab invented",
+      "description": "The deck's seven items, the lab's own mechanics and the list of what is UNVERIFIED. Real mode is not available: no product exists.",
+      "group": "concept",
+      "action": {
+        "type": "route",
+        "href": "/#limits"
+      },
+      "terms": [
+        "target-not-shipped",
+        "lab-invented"
+      ]
+    },
+    {
+      "id": "ref-doctor",
+      "label": "Doctor and health",
+      "description": "Preflight checks and the demo-health/1 endpoint.",
+      "group": "setup",
+      "action": {
+        "type": "route",
+        "href": "/api/health"
+      }
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "q4-targets",
+      "label": "Seven Q4 2026 targets beside one gateway decision (previews, not shipped)",
+      "href": "/#diagram",
+      "mode": "mock"
+    }
+  ],
+  "stories": [
+    {
+      "id": "S01",
+      "title": "AgentCard JIT brokering: a grant that ends",
+      "say": "The target: a time-bound grant to that one capability. In this preview a grant of 60 s is used, then the lab clock moves past it and the same call is refused. The grant, the clock and the codes are the lab's own.",
+      "file": "server/src/data/stories/S01-jit-grant-ends.json"
+    },
+    {
+      "id": "S02",
+      "title": "Credentials from your own vault: fetched, used, forgotten",
+      "say": "The target: fetch the credential from the customer's vault when the request arrives and use it for that call. In this preview a stand-in vault answers, the page shows only a fingerprint, and the lab checks that its own state never held the value.",
+      "file": "server/src/data/stories/S02-vault-fetched-not-stored.json"
+    },
+    {
+      "id": "S03",
+      "title": "Open Policy Agent beside native policy",
+      "say": "The target: an alternate engine alongside native policy. In this preview two small rule lists decide the same request and the lab states one rule for a disagreement: a deny from either engine wins. That combining rule is the lab's own.",
+      "file": "server/src/data/stories/S03-two-engines-deny-wins.json"
+    },
+    {
+      "id": "S04",
+      "title": "Deeper cloud agent coverage",
+      "say": "The target: inventory individual instances and extend provider control depth. In this preview the same action is tried in a baseline view and a target view over twelve invented instances. The providers and depths are invented.",
+      "file": "server/src/data/stories/S04-cloud-instance-depth.json"
+    },
+    {
+      "id": "S05",
+      "title": "EDR and endpoint-management context in a decision",
+      "say": "The target: bring device and process context from those tools into the decision. In this preview four invented devices and three invented processes join the decision, and the same request is allowed or refused by the context.",
+      "file": "server/src/data/stories/S05-device-context-joins.json"
+    },
+    {
+      "id": "S06",
+      "title": "GraphQL-aware authorization: one endpoint, two operations",
+      "say": "The target: authorize the operation, not only the endpoint. In this preview a toy reader finds the operation type and the lab's rule allows the query and refuses the mutation. The reader is not a GraphQL parser.",
+      "file": "server/src/data/stories/S06-graphql-operation.json"
+    },
+    {
+      "id": "S07",
+      "title": "Voice and image content inspection",
+      "say": "The target: inspect transcribed speech and text recovered from images or documents. In this preview the lab starts from that text, and three small invented rules look at it with the extension off and on. No audio or image is processed.",
+      "file": "server/src/data/stories/S07-voice-image-inspection.json"
+    }
+  ]
+}

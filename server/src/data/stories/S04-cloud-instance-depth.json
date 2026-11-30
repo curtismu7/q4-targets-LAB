@@ -1,0 +1,8 @@
+{
+  "id": "S04",
+  "target": "cloud",
+  "title": "Deeper cloud agent coverage",
+  "goal": "For {{castBrand}}, agents run on several cloud platforms and the team wants to act on one instance, not just count them.",
+  "obstacle": "In this story, the lab's invented baseline sees one provider only as a total and allows few actions, so a risky instance cannot be dealt with on its own.",
+  "control": "The target: inventory individual instances and extend provider control depth. In this preview the same action is tried in a baseline view and a target view over twelve invented instances. The providers and depths are invented."
+}
