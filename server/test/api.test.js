@@ -8,6 +8,17 @@ import { SAMPLES as GQL } from '../src/targets/graphql.js';
 
 const run = (lab, id, body, headers) => lab.send('POST', `/api/target/${id}/run`, body, headers);
 
+test('GET /api/shelf answers the Demo Shelf URL from SHELF_URL (trailing slash trimmed), and null when unset', async () => {
+  const lab = await startLab({ env: { SHELF_URL: 'https://shelf.example:8443/demo-shelf/' } });
+  try {
+    const r = await lab.get('/api/shelf');
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.json, { shelfUrl: 'https://shelf.example:8443/demo-shelf' });
+  } finally { await lab.close(); }
+  const none = await startLab({ env: {} });
+  try { assert.deepEqual((await none.get('/api/shelf')).json, { shelfUrl: null }); } finally { await none.close(); }
+});
+
 test('GET /api/health is demo-health/1; /api/info is Mock only with a plain reason for Real, and carries the banner', async () => {
   const lab = await startLab();
   try {
