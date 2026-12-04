@@ -14,6 +14,7 @@ import { DIAGRAM_NAMES, buildDiagram, hasDiagram } from './diagramData.js';
 import { allPassed } from './doctor.js';
 import { LabError, unknownTarget } from './errors.js';
 import { createHealth } from './health.js';
+import { mountShelfRoute } from './shelfLink.js';
 import { MAX_RUNS, STREAMS, buildRunRecord, decisionLine, eventsFor, spanMs } from './runObs.js';
 import { RunObsError } from './runObservability.js';
 import { jsonWritesOnly, makeHostCheck, sameOriginWrites } from './safety.js';
@@ -67,6 +68,10 @@ export function createApp({
   };
 
   app.use('/api/health', health.router);
+  // GET /api/shelf: the Demo Shelf URL for the header's Shelf link (shared/shelf-link-server; SHELF_URL, null when unset).
+  const shelf = express.Router();
+  mountShelfRoute(shelf, { env });
+  app.use('/api', shelf);
 
   app.get('/api/info', (req, res) => {
     const ws = wsOf(req, res);
