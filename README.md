@@ -40,7 +40,7 @@ Docker (OrbStack): `HOST_PORT=7851 docker compose up --build -d`, published on `
 ## Pages
 - **Targets**: the seven cards, all closed at first (empty state), each opening its mock scenario with the verdict first (a word and a shape), the numbered steps, then the shared "What the lab's mock decided (simulated)" panel (rule 25: the exact request, the exact response and the numbered decisions, each marked checked, through the shared JsonPane, Form | JSON), and what the run left behind (below).
 - **Diagram**: `q4-targets`, a diagram-studio/1 file loaded by name: movable boxes, Simulate, Prev/Next, speed, Reset. It is authored in this lab in the studio's format; adding it to diagram-studio is a follow-up that needs a PR on that repo.
-- **Stories and talk track**: seven stories as data with `{{cast}}` tokens and four vertical packs (airlines, the default, AirGuard Airlines; retail, health, finance). The talk track is `docs/talk-track.md`, one source for the page, the header dialog and presenter mode (`P`).
+- **Stories and talk track**: seven stories as data with `{{cast}}` tokens and four vertical packs (airlines, the default, PingAir Airlines; retail, health, finance). The talk track is `docs/talk-track.md`, one source for the page, the header dialog and presenter mode (`P`).
 - **Limits (UNVERIFIED)**: what the deck says and what is the lab's own; Real mode is not available.
 - **Story mode**: the Demo | Story toggle in the header. The wording is `story/captions.md`; the first slide carries a header (rule 29). Play for me, speed and Pause are the shared engine's.
 

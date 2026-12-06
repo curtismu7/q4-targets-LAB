@@ -4,7 +4,7 @@
   "tagline": "The seven Q4 2026 targets, previewed with invented data. Targets, not shipped.",
   "vertical": "airlines",
   "cast": {
-    "brand": "AirGuard Airlines",
+    "brand": "PingAir Airlines",
     "app": "the passenger-chat assistant",
     "task": "summarising the open rebooking cases for the week",
     "keyName": "passenger-chat-key",

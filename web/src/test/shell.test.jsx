@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { AIRLINE } from "../../../server/src/brand/airlineBrand.js";
+import { validateConfig } from "../../../server/src/customer.js";
 import { nav, screen, useLabHarness, waitFor, within } from "./util.jsx";
 
 const ctx = useLabHarness();
@@ -11,6 +13,13 @@ describe("the shell", () => {
     expect(modal).toHaveTextContent(/not shipped/); expect(modal).toHaveTextContent(/UNVERIFIED: nothing here ran against a product/); expect(modal).toHaveTextContent(/Targets, not commitments/);
     await user.click(screen.getByTestId("mode-modal-ok"));
     expect(screen.queryByTestId("mode-modal")).toBeNull();
+  });
+
+  it("a customer's explicit airline brand override still reaches the rendered story heading", async () => {
+    const user = await ctx.mount({ customer: validateConfig({ cast: { brand: "Acme Air" } }) });
+    await nav(user, "Stories");
+    expect(await screen.findByTestId("stories-for")).toHaveTextContent("Acme Air");
+    expect(screen.getByTestId("stories-for")).not.toHaveTextContent(AIRLINE.name);
   });
 
   it("Real is not available: the button is locked with the reason, a press changes nothing, and the server answers 409 if asked", async () => {
@@ -34,7 +43,7 @@ describe("the shell", () => {
     expect(screen.getByTestId("limits-real-reason")).toHaveTextContent(/no product exists to call/);
     await nav(user, "Stories");
     expect(await screen.findAllByTestId(/^story-S0\d$/)).toHaveLength(7);
-    expect(screen.getByTestId("stories-for")).toHaveTextContent("AirGuard Airlines");
+    expect(screen.getByTestId("stories-for")).toHaveTextContent(AIRLINE.name);
     await nav(user, "Diagram");
     expect(await screen.findByTestId("simulate")).toBeInTheDocument();
   });
