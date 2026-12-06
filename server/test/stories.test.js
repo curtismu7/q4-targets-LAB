@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STORIES, scanStories, buildStories } from '../src/stories.js';
 import { VERTICALS, CAST_KEYS, tokensIn, unfilled, castFor } from '../src/cast.js';
+import { AIRLINE } from '../src/brand/airlineBrand.js';
 import { loadTalkTrack, buildTalkTrack } from '../src/talkTrack.js';
 import { validateConfig, castForVertical, loadCustomerConfig, publicConfig } from '../src/customer.js';
 import { TARGET_IDS } from '../src/targets/index.js';
@@ -13,7 +14,7 @@ test('four vertical packs define the same cast keys, all plain text', () => {
     assert.deepEqual(Object.keys(v.cast).sort(), [...CAST_KEYS].sort(), v.id);
     for (const [k, t] of Object.entries(v.cast)) assert.ok(typeof t === 'string' && t.length > 0 && !/[<>{}]|:\/\//.test(t), `${v.id}.${k}`);
   }
-  assert.equal(VERTICALS.airlines.cast.castBrand, 'AirGuard Airlines', 'the default vertical is airlines, AirGuard Airlines');
+  assert.equal(VERTICALS.airlines.cast.castBrand, AIRLINE.name, 'the default vertical is airlines, from the shared brand');
 });
 
 test('every token a story or a talk-track section uses is defined by every vertical pack (a test fails on an undefined token)', () => {

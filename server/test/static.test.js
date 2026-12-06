@@ -62,7 +62,7 @@ test('the banner and the honesty lists: simulated previews of targets, not commi
 
 test('node:test is run with a glob, never a directory', () => {
   const pkg = JSON.parse(text(path.join(ROOT, 'server/package.json')));
-  assert.equal(pkg.scripts.test, 'node --test test/*.test.js');
+  assert.equal(pkg.scripts.test, 'node --test test/*.test.js src/brand/*.test.mjs');
   assert.equal(JSON.parse(text(path.join(ROOT, 'package.json'))).engines.node, '>=26');
   assert.equal(JSON.parse(text(path.join(ROOT, 'web/package.json'))).scripts.test, 'vitest run --passWithNoTests');
 });
