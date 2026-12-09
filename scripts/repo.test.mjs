@@ -38,7 +38,8 @@ test('the shelf entry is valid and portable: the registry\'s field rules, port 7
   assert.ok(Array.isArray(e.tags) && e.tags.length >= 1 && e.tags.length <= 20 && new Set(e.tags).size === e.tags.length);
   for (const t of e.tags) assert.ok(SHELF_TAGS.includes(t), `tag ${t} is not in the shelf taxonomy`);
   assert.ok(e.tags.includes('simulated'));
-  assert.match(e.description, /Target, not shipped|not shipped/);
+  assert.match(e.description, /two appear in the 1\.14\.0 release notes and five are still targets/);
+  assert.match(e.description, /UNVERIFIED on our tenant/);
   assert.ok(!/\/Users\//.test(JSON.stringify(e)), 'no absolute home path');
   assert.ok(fs.existsSync(path.join(root, 'docker-compose.yml')));
   const sibling = path.join(root, '..', 'demo-shelf-LAB', 'data', 'tags.json');

@@ -6,7 +6,7 @@ export const isPlainObject = (v) => v !== null && typeof v === 'object' && !Arra
 // An object with only the allowed fields (a stray field is refused, never ignored).
 export function onlyFields(body, allowed, what) {
   if (!isPlainObject(body)) throw invalidRequest(`${what} must be a JSON object`);
-  for (const k of Object.keys(body)) if (!allowed.includes(k)) throw invalidRequest(`${what}: unknown field "${k.slice(0, 40).replace(/[^\w.-]/g, '?')}"`);
+  for (const k of Object.keys(body)) if (!allowed.includes(k)) throw invalidRequest(`${what}: unknown field "${String(k).slice(0, 40).replace(/[^\w.-]/g, '?')}"`);
   return body;
 }
 export function oneOf(value, list, what) {

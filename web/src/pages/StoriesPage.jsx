@@ -10,7 +10,7 @@ export default function StoriesPage({ lab }) {
   const general = story.talkTrack.filter((t) => !/^S\d{2}$/.test(t.id));
   return (
     <div className="stack">
-      <p className="muted" data-testid="stories-for">Told for <strong>{visible(story.cast.castBrand)}</strong>, an invented example (vertical: {visible(story.verticals.find((v) => v.id === story.vertical)?.label || story.vertical)}). Pick another vertical in the header; the previews do not change, only the words. Every one of them is a target, not shipped.</p>
+      <p className="muted" data-testid="stories-for">Told for <strong>{visible(story.cast.castBrand)}</strong>, an invented example (vertical: {visible(story.verticals.find((v) => v.id === story.vertical)?.label || story.vertical)}). Pick another vertical in the header; the previews do not change, only the words. Every preview is the lab's own mock with invented data: two of these items now appear in the 1.14.0 release notes, the rest are still targets.</p>
       <div className="card-grid card-grid--wide" data-testid="story-grid">
         {story.stories.map((s) => (
           <Card key={s.id} kicker={s.id} title={s.title} testId={`story-${s.id}`}>

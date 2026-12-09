@@ -70,6 +70,6 @@ export const devicesView = () => DEVICE_IDS.map((id) => ({ id, managed: DEVICES[
 export const meta = {
   id: 'edr', number: 5, title: 'EDR and endpoint-management integration',
   deck: 'Endpoint inventory and device or process context from existing tools.',
-  idea: 'In this preview, a request carries what invented endpoint feeds say: is the device managed, is the EDR healthy, is this process one we recognise. That context then joins the decision.',
+  idea: 'The 1.14.0 release notes name Microsoft Defender for Endpoint for Personal Agents. This preview still shows the deck\'s device-and-process-context idea, not the Defender feature. The mock joins four invented devices and three invented processes to an already-allowed call, with the lab\'s own three rules.',
   labInvented: ['The four devices, their EDR states and the three processes', 'The three context rules C1 to C3', 'Refusing a device with no record (fail closed is the lab\'s choice)', 'The error code device_context_refused'],
 };

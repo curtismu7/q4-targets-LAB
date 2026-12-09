@@ -1,9 +1,10 @@
 // The lab's doctor checks: synchronous, no network, no secret. Used by `npm run doctor` and (refreshed in the background) GET /api/health.
 // Every worked case is one check: the same run the tests make, with its hand-written expected result.
 import fs from 'node:fs';
-import { BANNER, ROADMAP_LINE, TARGET_CHIP, UNVERIFIED_LINE } from './banner.js';
+import { BANNER } from './banner.js';
 import { CASES, runCase } from './cases.js';
 import { nodeCheck } from './doctor.js';
+import { statusFor } from './releaseStatus.js';
 import { assertBindAllowed, bindHost, resolvePort } from './safety.js';
 import { STORIES, scanStories } from './stories.js';
 import { captionsPathOrDefault } from './storyRoute.js';
@@ -20,8 +21,11 @@ export function runChecks(env = process.env) {
   checks.push(attempt('banner', () => ({ ok: /UNVERIFIED/.test(BANNER) && /targets, not commitments/.test(BANNER) && /SIMULATED/.test(BANNER), detail: 'the banner says these are simulated previews of targets, not commitments, and UNVERIFIED' })));
   checks.push(attempt('seven-cards-carry-the-three-lines', () => {
     const cards = catalog();
-    const bad = cards.filter((c) => c.chip !== TARGET_CHIP || c.roadmapLine !== ROADMAP_LINE || c.unverifiedLine !== UNVERIFIED_LINE || !c.labInvented?.length);
-    return { ok: cards.length === 7 && bad.length === 0, detail: bad.length ? `cards missing a line: ${bad.map((c) => c.id).join(', ')}` : 'seven cards, each with "Target, not shipped", the roadmap line, the UNVERIFIED line and its lab-invented list' };
+    const bad = cards.filter((c) => {
+      const expected = statusFor(c.id);
+      return c.chip !== expected.chip || c.roadmapLine !== expected.roadmapLine || c.unverifiedLine !== expected.unverifiedLine || !c.labInvented?.length || c.released !== expected.released;
+    });
+    return { ok: cards.length === 7 && bad.length === 0, detail: bad.length ? `cards missing a line: ${bad.map((c) => c.id).join(', ')}` : 'seven cards: 2 released (edr, graphql) with the 1.14.0 chip and lines, 5 targets with "Target, not shipped"; each carries its lab-invented list' };
   }));
   checks.push(attempt('bind', () => { const h = assertBindAllowed(bindHost(env), env); resolvePort(env); return { ok: true, detail: `binds ${h} (loopback unless Q4T_BIND is set on purpose)` }; }));
   checks.push(attempt('input-validation', () => {

@@ -1,6 +1,6 @@
 # q4-targets-LAB
 
-**Tier: Demo.** A standalone lab that previews the seven items the 2026-11-23 Agentic Privilege deck lists under "Coming in Q4 2026". The deck calls them targets, not commitments, so every card here says **Target, not shipped**, carries the line "Targets, not commitments." and the line "UNVERIFIED: nothing here ran against a product."
+**Tier: Demo.** A standalone lab that previews the seven items the 2026-11-23 Agentic Privilege deck lists under "Coming in Q4 2026". Two now appear in the 1.14.0 release notes (cards 5 EDR and 6 GraphQL) and carry the released chip and "UNVERIFIED on our tenant: nothing here ran against the feature." The other five are still targets: each keeps **Target, not shipped**, "Targets, not commitments." and "UNVERIFIED: nothing here ran against a product."
 
 **Status: built locally, nothing registered.** This repo is local only. Creating the GitHub repo, the shelf registry entry, the proxy route, the submodule pin and a release are the owner's steps and are not done here. The port **7851 is PROVISIONAL**: it is not on the board and not in the shelf registry. Set `PORT` (7800-7999) to move it.
 
@@ -13,17 +13,17 @@
 | 2 | Credentials from your own vault: fetched at request time | Fetch for a backend; see only a fingerprint; the lab proves its state never held the value; switch the vault off |
 | 3 | Open Policy Agent as an alternate policy engine | One request decided by two rule lists; a stated rule for a disagreement (deny wins); an unreachable engine counts as a deny |
 | 4 | Deeper cloud agent coverage: per-instance inventory, more provider control depth | The same action in a baseline and a target view over twelve invented instances |
-| 5 | EDR and endpoint-management integration: device and process context | The same request with and without device and process context |
-| 6 | GraphQL-aware authorization: operations, not only the endpoint | One endpoint, a query (allowed) and a mutation (refused) |
+| 5 | EDR and endpoint-management integration: device and process context; **1.14.0 names Defender for Endpoint** | Read the release-note block, then run the same request with and without the deck's device and process context |
+| 6 | GraphQL-aware authorization; **1.14.0 describes field-level access** | Edit application, access-rule and lab-assumed agent-key narrowing layers; see which field and layer decides a refusal |
 | 7 | Voice and image content inspection | Text from a transcript or an image goes through three invented rules, extension off and on |
 
 ## Simulated, sourced, and not
 - **Sourced:** only the seven one-line targets above, from the deck. Every one is a Ping claim, UNVERIFIED here.
 - **Lab-invented:** every scenario, rule, name, code, number and verdict. Each card lists what the lab invented. Where a refusal is the lab's own choice (a down vault, an unreachable engine, a device with no record) the card says so.
-- **Not measured, not run against a product:** no product exists to call. No audio or image is processed (card 7 starts from text). The GraphQL reader is a toy, not a parser. The "OPA-style" rule list is not Rego.
+- **Not measured, not run against a product:** this lab does not call any product. No audio or image is processed (card 7 starts from text). The GraphQL reader is a toy, not a parser. The "OPA-style" rule list is not Rego.
 
 ## Mock and Real
-Mock only. The header Mode control shows Real locked with the reason; `GET /api/info` reports `source: mock`, `realAvailable: false`; `POST /api/mode {"source":"real"}` answers 409; the Mock or Real modal on load says Real is not available because no product exists (the mock line, since Real can never be active). Nothing is faked as Real.
+Mock only. The header Mode control shows Real locked with the reason; `GET /api/info` reports `source: mock`, `realAvailable: false`; `POST /api/mode {"source":"real"}` answers 409; the Mock or Real modal on load says Real is locked because this lab does not call any product. Nothing is faked as Real.
 
 ## Run
 ```sh
@@ -51,7 +51,7 @@ Docker (OrbStack): `HOST_PORT=7851 docker compose up --build -d`, published on `
 Each browser tab sends `X-Workspace` (default `default`); the lab clock, the grants, the vault fetch log, the last run and the run log are per workspace (at most 20; the least recently used is forgotten), and Reset clears one. `customer.config.json` (git-ignored; see `customer.config.example.json`) sets the lab's name, tagline, vertical and the five cast words.
 
 ## Observability (rule 27)
-Every run leaves two things. **On the lab's standard output (`docker logs`)** one line per decision: `<iso time> q4-targets-lab decision step=<step> actor=<actor> result=passed|stopped|unclear run=<id>`, never an input. **In the page**, under the cards, the shared "what this run left behind" panel lists the same decisions in time order across the six layers; every row is tagged **simulated** and a layer with nothing says **not logged**. The lab reads no log and no product exists, so it claims nothing about what any product would log; where logs could stream (a collector to a SIEM) is named in the panel's "where these logs live" block.
+Every run leaves two things. **On the lab's standard output (`docker logs`)** one line per decision: `<iso time> q4-targets-lab decision step=<step> actor=<actor> result=passed|stopped|unclear run=<id>`, never an input. **In the page**, under the cards, the shared "what this run left behind" panel lists the same decisions in time order across the six layers; every row is tagged **simulated** and a layer with nothing says **not logged**. The lab reads no product log, so it claims nothing about what any product would log; where logs could stream (a collector to a SIEM) is named in the panel's "where these logs live" block.
 
 ## Layout
 `server/src/` (`targets/` one module per card, `cases.js` hand-written worked cases used by the doctor and the tests, `session.js`, `app.js`, `checks.js`, `runObs.js`, `runTrace.js`, `workspaces.js`, stories and customer config), `web/` (React + Vite), `story/captions.md`, `docs/`. Vendored byte for byte and pinned by tests: `server/src/{health,doctor,gatewayTrace,runObservability}.js`, `server/src/story/`, `web/src/{top-menu,floating-dialog,diagram-kit,mode-modal,gateway-trace,run-observability,talk-track,story}/`, `web/src/components/JsonPane.*` and `web/src/standalone-ui.css`. Never hand-edit; change the shared component first, then re-vendor and re-pin.

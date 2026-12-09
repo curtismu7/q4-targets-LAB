@@ -6,15 +6,15 @@
 
 ## Before you start
 
-You are about to preview seven items that the 2026-11-23 shared-demo deck lists under "Coming in Q4 2026". The deck calls them targets, not commitments, so say that first and say it again at the end: nothing on this page is shipped, and nothing here ran against a product. Every card carries a "Target, not shipped" chip, the words "Targets, not commitments", and the line "UNVERIFIED: nothing here ran against a product".
+You are about to preview seven items that the 2026-11-23 shared-demo deck lists under "Coming in Q4 2026". The deck calls them targets, not commitments. Two now appear in the 1.14.0 release notes, EDR and GraphQL; five are still targets. Cards 5 and 6 carry "Released in 1.14.0" and "UNVERIFIED on our tenant: nothing here ran against the feature"; the other five keep "Target, not shipped" and "UNVERIFIED: nothing here ran against a product". Every preview is simulated and no feature was called.
 
-The story is told for {{castBrand}}, an invented example. The verticals change the words, not the previews. The Mock or Real modal opens first; Real is not available, because there is no product to call. Close it with Got it.
+The story is told for {{castBrand}}, an invented example. The verticals change the words, not the previews. The Mock or Real modal opens first; Real: N/A, locked by design, because this lab does not call any product. Close it with Got it.
 
 ## What is simulated, and what is not
 
 Everything is simulated, and every mechanic is the lab's own invention: the peer agents, the vault, the two rule lists, the invented cloud fleet, the devices, the toy GraphQL reader and the three inspection rules. Each card lists what the lab invented. The only things taken from the deck are the seven one-line targets themselves. Nothing here is measured, and nothing is a Ping statement about how a product would behave.
 
-If someone asks how it would really work, the honest answer is that nobody has said yet: the deck says targets, not commitments, and this lab does not fill the gap.
+For five items, the deck still says targets, not commitments. For the two items in the 1.14.0 release notes, the cards paraphrase what the notes and console wording say and label it UNVERIFIED on our tenant. The GraphQL access-policy rule narrows the application policy and never widens it; the agent key as another narrowing layer is this lab's assumption. No mock fills a gap the sources leave open.
 
 ## S01: AgentCard JIT brokering, a grant that ends
 
@@ -34,11 +34,11 @@ Open the fourth card. In the baseline view, provider C is shown only as a count,
 
 ## S05: EDR and endpoint-management context
 
-Open the fifth card. With the context switched off, a request from an isolated device is allowed because identity and policy say yes. Switch the context on and the same request is refused by rule C1. A device with no record is refused by C2, and an unsigned build on a degraded device by C3. The devices and rules are invented, and refusing a device with no record is the lab's own choice.
+Open the fifth card and read the paraphrased release-note block first: it describes Microsoft Defender for Endpoint integration, UNVERIFIED on our tenant. This mock deliberately keeps the deck's device-context idea instead. With the context switched off, a request from an isolated device is allowed because identity and policy say yes. Switch the context on and the same request is refused by rule C1. A device with no record is refused by C2, and an unsigned build on a degraded device by C3. The devices and rules are invented, and refusing a device with no record is the lab's own choice.
 
-## S06: GraphQL-aware authorization
+## S06: GraphQL field-level authorization
 
-Open the sixth card. Both documents go to the same endpoint, and the endpoint-only rule allows both. The operation-aware rule allows the query and refuses the mutation. Paste the two-operation sample: refused, because the lab allows one operation per request. Say the reader is a toy and not a GraphQL parser; anything it cannot read is refused.
+Open the sixth card. The three layers are application policy, a matched access-policy rule, and the agent key; only the last is the lab's assumption, because the console wording did not show it. Each non-empty allowed-root list narrows the application, and denied-field lists combine: edit any layer to deny paymentCard and the whole document is refused, naming myBookings.paymentCard and that layer. A bare name matches at any depth, a dotted path matches exactly, and typed roots distinguish query from mutation without making a mutation special. The reader is a toy, not a GraphQL parser; two operations, subscriptions, fragments and unreadable text stay refused with a reason. The release-note wording is paraphrased and UNVERIFIED on our tenant.
 
 ## S07: Voice and image content inspection
 

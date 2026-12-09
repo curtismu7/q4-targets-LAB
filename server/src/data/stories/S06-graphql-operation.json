@@ -1,8 +1,8 @@
 {
   "id": "S06",
   "target": "graphql",
-  "title": "GraphQL-aware authorization: one endpoint, two operations",
-  "goal": "For {{castBrand}}, {{castApp}} talks to one GraphQL endpoint for both reading bookings and cancelling them.",
-  "obstacle": "In this story, a rule that sees only the endpoint cannot tell a read from a cancellation.",
-  "control": "The target: authorize the operation, not only the endpoint. In this preview a toy reader finds the operation type and the lab's rule allows the query and refuses the mutation. The reader is not a GraphQL parser."
+  "title": "GraphQL field-level authorization through narrowing layers",
+  "goal": "For {{castBrand}}, {{castApp}} requests selected booking fields through one GraphQL endpoint.",
+  "obstacle": "In this story, allowing the endpoint alone cannot explain which requested field a policy layer refuses.",
+  "control": "The 1.14.0 release notes describe field-level access. In this preview three narrowing layers intersect allowed-root-fields and union denied-fields; a deny anywhere refuses the whole document and names the field and layer. The agent-key layer is the lab's assumption, and the reader is not a GraphQL parser."
 }

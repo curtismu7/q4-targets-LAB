@@ -15,15 +15,33 @@ describe("the seven cards", () => {
     for (const id of IDS) expect(screen.queryByTestId(`panel-${id}`)).toBeNull();
   });
 
-  it("every card says Target, not shipped, carries the roadmap line and the UNVERIFIED line, and names the deck's target, before anything is opened", async () => {
+  it("every card carries its per-card honesty lines (1.14.0: edr + graphql released; the rest are targets) and names the deck's target, before anything is opened", async () => {
     await ctx.mount();
     expect(screen.getAllByTestId(/^card-/)).toHaveLength(7);
+    const RELEASED = ["edr", "graphql"];
     for (const id of IDS) {
-      expect(screen.getByTestId(`chip-${id}`)).toHaveTextContent("Target, not shipped");
-      expect(screen.getByTestId(`roadmap-${id}`)).toHaveTextContent("Targets, not commitments.");
-      expect(screen.getByTestId(`unverified-${id}`)).toHaveTextContent("UNVERIFIED: nothing here ran against a product.");
+      const released = RELEASED.includes(id);
+      expect(screen.getByTestId(`chip-${id}`)).toHaveTextContent(released ? "Released in 1.14.0" : "Target, not shipped");
+      expect(screen.getByTestId(`roadmap-${id}`)).toHaveTextContent(released ? "Ping release note, 2026-12-05." : "Targets, not commitments.");
+      expect(screen.getByTestId(`unverified-${id}`)).toHaveTextContent(
+        released ? "UNVERIFIED on our tenant: nothing here ran against the feature." : "UNVERIFIED: nothing here ran against a product.",
+      );
       expect(screen.getByTestId(`deck-${id}`)).toHaveTextContent("The deck's target:");
+      const kicker = screen.getByTestId(`card-${id}`).querySelector(".kicker");
+      expect(kicker).toHaveTextContent(`${released ? "Card" : "Target"} ${IDS.indexOf(id) + 1} of 7`);
+      expect(kicker).not.toHaveTextContent(released ? /Target/ : /Card/);
       expect(screen.getByTestId(`toggle-${id}`)).toHaveAttribute("aria-expanded", "false");
+    }
+  });
+
+  it("each release-note block stacks its heading, bullets and caveat instead of sharing a three-column flex row", async () => {
+    await ctx.mount();
+    for (const id of ["edr", "graphql"]) {
+      const block = screen.getByTestId(`release-block-${id}`);
+      expect(block).toHaveClass("release-notes");
+      expect(within(block).getByRole("heading")).toHaveClass("release-notes__title");
+      expect(within(block).getByRole("list")).toHaveClass("release-notes__list");
+      expect(screen.getByTestId(`release-not-${id}`)).toHaveClass("release-notes__not-this");
     }
   });
 
@@ -121,18 +139,68 @@ describe("the seven cards", () => {
     await waitFor(() => expect(screen.getByTestId("verdict-word-edr")).toHaveTextContent("ALLOWED"));
   });
 
-  it("6. GraphQL: one endpoint, the query is allowed and the mutation is refused, side by side; a document the reader cannot read is refused", async () => {
+  it("6. GraphQL: the default query is allowed by three narrowing layers; a denied field refuses the whole document, naming the layer; a document the reader cannot read is refused", async () => {
     const user = await ctx.mount();
     await user.click(screen.getByTestId("toggle-graphql"));
+    // Default layers permit query:myBookings and mutation:myBookings; the default sample is allowed.
     await user.click(screen.getByTestId("run-graphql"));
-    await waitFor(() => expect(screen.getByTestId("verdict-word-graphql")).toHaveTextContent("Query: ALLOWED. Mutation: REFUSED."));
-    expect(screen.getByTestId("verdict-word-graphql-query")).toHaveTextContent("ALLOWED");
-    expect(screen.getByTestId("verdict-word-graphql-mutation")).toHaveTextContent("REFUSED");
+    await waitFor(() => expect(screen.getByTestId("verdict-word-graphql")).toHaveTextContent("ALLOWED"));
+    expect(screen.getByTestId("graphql-decisions")).toHaveTextContent("myBookings.reference");
+    expect(screen.getByTestId("graphql-decisions")).toHaveTextContent("myBookings.flight");
+    // Pick a key that denies paymentCard; select the "Field a key denies" sample and run.
+    await user.selectOptions(screen.getByTestId("graphql-key"), "seat-picker");
+    await user.click(screen.getByTestId("graphql-sample-forbidden"));
+    await user.click(screen.getByTestId("run-graphql"));
+    await waitFor(() => expect(screen.getByTestId("verdict-word-graphql")).toHaveTextContent("REFUSED"));
+    expect(screen.getByTestId("headline-graphql")).toHaveTextContent(/passportNumber/);
+    expect(screen.getByTestId("headline-graphql")).toHaveTextContent(/agent key/);
+    const allowedRow = within(screen.getByTestId("graphql-decisions")).getByRole("row", { name: /myBookings\.reference/ });
+    expect(within(allowedRow).getAllByRole("cell")[1]).toHaveTextContent("no — whole document refused");
+    expect(within(allowedRow).getAllByRole("cell")[2]).toHaveTextContent("returnable");
+    const refusedRow = within(screen.getByTestId("graphql-decisions")).getByRole("row", { name: /myBookings\.passportNumber/ });
+    expect(within(refusedRow).getAllByRole("cell")[1]).toHaveTextContent(/^no$/);
+    expect(within(refusedRow).getAllByRole("cell")[2]).toHaveTextContent("agent key");
+    // Refused unreadable text.
     const doc = screen.getByTestId("graphql-doc");
     await user.clear(doc); await user.type(doc, "query {{ flights ");
-    await user.click(screen.getByTestId("send-graphql"));
-    await waitFor(() => expect(screen.getByTestId("verdict-word-graphql-doc")).toHaveTextContent("REFUSED"));
-    expect(screen.getByTestId("headline-graphql-doc")).toHaveTextContent(/could not read it/);
+    await user.click(screen.getByTestId("run-graphql"));
+    // Both runs refuse: wait for the new headline, not the previous run's unchanged REFUSED verdict.
+    await waitFor(() => expect(screen.getByTestId("headline-graphql")).toHaveTextContent(/could not read it/));
+  });
+
+  it("6. GraphQL: all three layers are editable, a bare deny matches a root, and selecting a key restores its starting lists", async () => {
+    const user = await ctx.mount();
+    await user.click(screen.getByTestId("toggle-graphql"));
+    const run = () => ctx.lab.calls.filter((c) => c.path === "/api/target/graphql/run" && c.method === "POST").at(-1)?.body;
+    await user.selectOptions(screen.getByTestId("graphql-key"), "seat-picker");
+    expect(screen.getByTestId("graphql-key-deny")).toHaveValue("passportNumber");
+    await user.clear(screen.getByTestId("graphql-app-deny"));
+    await user.type(screen.getByTestId("graphql-app-deny"), "seat");
+    await user.clear(screen.getByTestId("graphql-rule-deny"));
+    await user.type(screen.getByTestId("graphql-rule-deny"), "loyaltyTier");
+    await user.clear(screen.getByTestId("graphql-key-deny"));
+    await user.type(screen.getByTestId("graphql-key-deny"), "paymentCard");
+    await user.clear(screen.getByTestId("graphql-key-allow"));
+    await user.type(screen.getByTestId("graphql-key-allow"), "query:myBookings");
+    await user.click(screen.getByTestId("graphql-sample-beyondBaseline"));
+    await user.click(screen.getByTestId("run-graphql"));
+    await waitFor(() => expect(screen.getByTestId("verdict-word-graphql")).toHaveTextContent("REFUSED"));
+    expect(run()).toMatchObject({
+      layers: {
+        application: { deny: ["seat"] },
+        accessRule: { deny: ["loyaltyTier"] },
+        agentKey: { allow: ["query:myBookings"], deny: ["paymentCard"] },
+      },
+    });
+    expect(screen.getByTestId("headline-graphql")).toHaveTextContent(/seat/);
+    expect(screen.getByTestId("headline-graphql")).toHaveTextContent(/application policy/);
+    await user.clear(screen.getByTestId("graphql-app-deny"));
+    await user.clear(screen.getByTestId("graphql-key-allow"));
+    await user.clear(screen.getByTestId("graphql-key-deny"));
+    await user.type(screen.getByTestId("graphql-key-deny"), "myBookings");
+    await user.click(screen.getByTestId("run-graphql"));
+    await waitFor(() => expect(screen.getByTestId("headline-graphql")).toHaveTextContent(/agent key/));
+    expect(run().layers.agentKey.deny).toEqual(["myBookings"]);
   });
 
   it("7. Inspect: with the extension on the injected text is refused and its rules are listed; off, it passes and says it was not inspected", async () => {

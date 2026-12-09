@@ -68,7 +68,7 @@ Setup: `git -C /Users/cmuir/Development/AI-DEMO-Standalone/standalone/q4-targets
 4. **EDR card block** (spec change 2): text only.
 5. Story captions and talk track for the two cards; re-vendor nothing.
 
-Never write sentences that read as how the product behaves. The notes do not say how the three layers combine: the card must say the rule is the lab's own.
+Never write sentences that read as how the product behaves. **Owner correction, 2026-12-09:** the console wording describes narrowing allowed-root-fields and unioned denied-fields, not widening allows; follow the corrected spec exactly. The agent key is a further narrowing layer and is the lab's assumption, stated on the card.
 
 ## 3. Privilege doors and Real mode
 

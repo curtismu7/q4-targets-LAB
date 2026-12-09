@@ -51,6 +51,9 @@ test('the talk track says what is a target, what is invented, and never overclai
   assert.match(text, /targets, not commitments/i);
   assert.match(text, /UNVERIFIED: nothing here ran against a product/);
   assert.match(text, /Target, not shipped/);
+  assert.match(text, /1\.14\.0 release notes/);
+  assert.match(text, /Defender/);
+  assert.match(text, /narrows/i);
   assert.match(text, /the lab's own/);
   assert.doesNotMatch(text, /\b(was measured|measured on|verified by|will ship)\b/i);
 });

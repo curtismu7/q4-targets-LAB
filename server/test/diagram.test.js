@@ -30,10 +30,15 @@ test('the shape the page reads has one step per arrow, in the data\'s order, wit
   assert.equal(d.nodes.length, 9);
 });
 
-test('the diagram text keeps the honesty: seven boxes say "Target, not shipped", and the lede says targets, not commitments and UNVERIFIED', () => {
+test('the diagram keeps the five unchanged cards byte-identical, marks only cards 5/6 as released and explains field-level GraphQL', () => {
   const raw = rawDiagram('q4-targets');
-  assert.equal(raw.nodes.filter((n) => n.sub.includes('Target, not shipped')).length, 7);
-  assert.match(raw.lede, /targets, not commitments/); assert.match(raw.lede, /UNVERIFIED: nothing here ran against a product/);
+  assert.equal(raw.nodes.filter((n) => n.sub.includes('Target, not shipped')).length, 5);
+  assert.deepEqual(raw.nodes.filter((n) => n.sub.includes('Target, not shipped')).map((n) => n.id), ['peer', 'vault', 'opa', 'cloud', 'media']);
+  assert.ok(raw.nodes.filter((n) => ['edr', 'gql'].includes(n.id)).every((n) => n.sub.includes('Released in 1.14.0')));
+  assert.match(raw.lede, /two now appear in the 1\.14\.0 release notes; five are still targets/);
+  assert.match(raw.lede, /UNVERIFIED: nothing here ran against a product/);
+  assert.match(raw.nodes.find((n) => n.id === 'gql').sub[0], /authorize fields through narrowing layers/);
+  assert.match(raw.steps.find((s) => s.edges.includes(6)).what, /deny.*whole call/i);
 });
 
 test('GET /api/diagram by name; default name; an unknown name is a 404 and never reads a path; a bad vertical is a 400', async () => {

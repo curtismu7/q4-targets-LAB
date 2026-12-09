@@ -23,13 +23,13 @@ export default function TargetsPage({ lab }) {
   const ran = Object.keys(lab.results).length;
   return (
     <div className="stack">
-      <Notice tone="warn" title="These are targets, not shipped features" testId="targets-honesty">
+      <Notice tone="warn" title="Seven deck items: two now in the 1.14.0 release notes, five are still targets" testId="targets-honesty">
         {visible(lab.info.banner)}
       </Notice>
       <p className="muted" data-testid="targets-count" role="status">{open ? 1 : 0} of {cards.length} previews open{ran ? `, ${ran} run${ran === 1 ? "" : "s"} shown` : ""}.</p>
       {!open && (
         <Notice tone="empty" title="No preview is open" testId="targets-empty">
-          Each card below is a target from the deck's Q4 2026 list. Open one to run its mock scenario with invented data.
+          Each card below is one of the deck's Q4 2026 list. Two cards (EDR and GraphQL) now appear in the 1.14.0 release notes and show what the notes say; the rest are still targets. Open one to run its mock scenario with invented data.
         </Notice>
       )}
       <div className="card-grid card-grid--targets" data-testid="target-grid">
