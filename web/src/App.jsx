@@ -20,17 +20,18 @@ export const PAGES = [
   { id: "stories", label: "Stories", View: StoriesPage },
   { id: "limits", label: "Limits", View: LimitsPage },
 ];
-// The Real-or-mock modal's lines. They say it before anything else: these are targets, nothing shipped, nothing ran against a product, and Real does not exist.
+// The Real-or-mock modal's lines. They say it before anything else: these are previews, two items now appear in the 1.14.0
+// release notes, the lab does not call any product, and Real stays locked.
 export const MODE_LINES = {
-  mock: "These are seven Q4 2026 targets, not shipped. Everything here is a mock preview with invented data and the lab's own mechanics. UNVERIFIED: nothing here ran against a product. Targets, not commitments. Real is not available: no product exists.",
-  real: "Real is not available: no product exists to call, because these are targets. Nothing here is faked as Real; the lab stays Mock.",
+  mock: "Seven items from the 2026-11-23 deck. Two now appear in the 1.14.0 release notes (EDR + GraphQL); the other five are still targets. Everything here is a mock preview with invented data and the lab's own mechanics; no product is called. UNVERIFIED: nothing here ran against a product. Real: N/A, locked by design: this lab does not call any product.",
+  real: "Real: N/A, locked by design: this lab does not call any product. Nothing here is faked as Real; the lab stays Mock.",
 };
 // One line per page above the content.
 const PAGE_INTRO = {
-  targets: (cast) => `Seven items from the deck's Q4 2026 list, each a small mock you can run.${cast?.castBrand && cast?.castApp ? ` In this story ${cast.castApp} at ${cast.castBrand} is the agent.` : ""} Open a card, run it and read the verdict: every rule, name and number is invented, and none of it is shipped.`,
-  diagram: "Where the seven targets would sit beside one gateway decision, drawn from diagram-studio data. Drag the boxes, Simulate the arrows, Reset puts everything back.",
-  stories: "Seven stories as data, told for an invented company, one per target. The talk track is the script behind them.",
-  limits: "What the deck says, and what is this lab's own invention. Real mode is not available.",
+  targets: (cast) => `Seven items from the deck's Q4 2026 list, each a small mock you can run. Two now appear in the 1.14.0 release notes; the rest are still targets.${cast?.castBrand && cast?.castApp ? ` In this story ${cast.castApp} at ${cast.castBrand} is the agent.` : ""} Open a card, run it and read the verdict: every rule, name and number is invented.`,
+  diagram: "Where the seven deck items would sit beside one gateway decision, drawn from diagram-studio data. Drag the boxes, Simulate the arrows, Reset puts everything back.",
+  stories: "Seven stories as data, told for an invented company, one per deck item. The talk track is the script behind them.",
+  limits: "What the deck says, what the 1.14.0 release notes add for two items, and what is this lab's own. Real mode is not available: the lab does not call any product.",
 };
 // Which talk-track items the presenter sees on each page (ids from the server's talkTrack). The Targets page shows the story of the card in view.
 const PRESENTER_TALK = { diagram: ["what-is-simulated-and-what-is-not"], limits: ["what-is-simulated-and-what-is-not"], stories: ["before-you-start"] };
@@ -125,11 +126,11 @@ export default function App() {
           <span className="brand-mark" aria-hidden="true">Q4</span>
           <span className="shell-brand__text">
             <h1 className="shell-brand__name">{visible(story?.name || "Q4 Targets LAB")}</h1>
-            <span className="shell-brand__tag">Targets, not shipped</span>
+            <span className="shell-brand__tag">7 deck items: 2 in 1.14.0, 5 still targets</span>
           </span>
         </span>
         <TopMenu
-          mode={{ value: source === "real" ? "real" : "mock", onChange: switchMode, realAvailable: info ? info.realAvailable === true : false, realHint: info?.realReason || "Real is not available: no product exists to call." }}
+          mode={{ value: source === "real" ? "real" : "mock", onChange: switchMode, realAvailable: info ? info.realAvailable === true : false, realHint: info?.realReason || "Real is N/A, locked by design: this lab does not call any product." }}
           vertical={{ value: lab.vertical || story?.vertical || "airlines", onChange: pickVertical, options: story ? story.verticals.map((v) => v.id) : ["airlines"] }}
           theme={{ value: theme, onChange: pickTheme }}
           fontSize={{ value: fontStep, onChange: setFontStep }}

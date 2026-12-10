@@ -1,8 +1,8 @@
 {
   "schema": "diagram-studio/1",
   "id": "q4-targets",
-  "title": "Seven Q4 2026 targets beside one gateway decision (previews, not shipped)",
-  "lede": "The 2026-11-23 deck lists seven items as coming in Q4 2026 and calls them targets, not commitments. This is where each would sit beside a gateway decision. Every box on the right is a target, not shipped; every name and rule behind it in this lab is invented. UNVERIFIED: nothing here ran against a product.",
+  "title": "Seven Q4 2026 deck items beside one gateway decision (simulated previews)",
+  "lede": "The 2026-11-23 deck lists seven items as coming in Q4 2026; two now appear in the 1.14.0 release notes; five are still targets. This is where each would sit beside a gateway decision. Every name and rule behind it in this lab is invented. UNVERIFIED: nothing here ran against a product.",
   "groups": {
     "caller": {
       "label": "Caller",
@@ -13,7 +13,7 @@
       "color": "red"
     },
     "target": {
-      "label": "Q4 2026 target (not shipped)",
+      "label": "Q4 2026 deck item (simulated preview)",
       "color": "blue"
     }
   },
@@ -34,7 +34,7 @@
       "group": "gw",
       "label": "Gateway decision",
       "sub": [
-        "Where the seven targets would plug in",
+        "Where the seven deck items would plug in",
         "Lab preview: not a product"
       ],
       "x": 520,
@@ -89,8 +89,8 @@
       "group": "target",
       "label": "EDR and endpoint tools",
       "sub": [
-        "Target 5: device and process context",
-        "Target, not shipped"
+        "Card 5: device and process context",
+        "Released in 1.14.0"
       ],
       "x": 1060,
       "y": 480
@@ -100,8 +100,8 @@
       "group": "target",
       "label": "GraphQL service",
       "sub": [
-        "Target 6: authorize the operation, not the endpoint",
-        "Target, not shipped"
+        "Card 6: authorize fields through narrowing layers",
+        "Released in 1.14.0"
       ],
       "x": 1060,
       "y": 600
@@ -152,7 +152,7 @@
     {
       "source": "gw",
       "target": "gql",
-      "label": "7 read the operation inside the request"
+      "label": "7 read requested fields through narrowing layers"
     },
     {
       "source": "gw",
@@ -163,7 +163,7 @@
   "steps": [
     {
       "title": "A request arrives",
-      "what": "Every target is shown as something that would sit beside this one gateway decision. Nothing here is shipped: the deck calls these seven items targets, not commitments.",
+      "what": "Every deck item is shown as something that would sit beside this one gateway decision. Two now appear in the 1.14.0 release notes; five remain targets, not commitments. Every preview is simulated.",
       "edges": [
         0
       ]
@@ -197,15 +197,15 @@
       ]
     },
     {
-      "title": "Target 5: EDR and endpoint-management integration",
-      "what": "Device and process context from the customer's existing tools would join the decision. The devices, processes and rules are invented.",
+      "title": "Card 5: EDR and endpoint-management integration",
+      "what": "The release notes describe Defender for Endpoint integration. This mock keeps the deck's device-and-process-context idea instead. The devices, processes and rules are invented and UNVERIFIED on our tenant.",
       "edges": [
         5
       ]
     },
     {
-      "title": "Target 6: GraphQL-aware authorization",
-      "what": "The operation inside a GraphQL request would be authorized, not only the endpoint it arrives at. The toy reader and its rules are the lab's own.",
+      "title": "Card 6: GraphQL field-level authorization",
+      "what": "Three narrowing layers intersect allowed roots and union denied fields. A deny on any layer refuses the whole call, naming the field and layer. The agent-key layer is the lab's assumption; the toy reader and every rule are the lab's own.",
       "edges": [
         6
       ]

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { createApp, startHttpServer } from '../src/app.js';
 import { startLab } from './helpers.js';
-import { BANNER, NOT_REAL, ROADMAP_LINE, TARGET_CHIP, UNVERIFIED_LINE } from '../src/banner.js';
+import { BANNER, NOT_REAL } from '../src/banner.js';
+import { statusFor } from '../src/releaseStatus.js';
 import { SAMPLES as GQL } from '../src/targets/graphql.js';
 
 const run = (lab, id, body, headers) => lab.send('POST', `/api/target/${id}/run`, body, headers);
@@ -48,16 +49,25 @@ test('rule 19: POST /api/mode takes exactly { source }; mock is a no-op, real an
   } finally { await lab.close(); }
 });
 
-test('GET /api/targets: seven cards, each with the three honesty lines and a list of what the lab invented', async () => {
+test('GET /api/targets: seven cards, each with its per-card honesty lines and a list of what the lab invented (1.14.0)', async () => {
   const lab = await startLab();
   try {
     const t = (await lab.get('/api/targets')).json;
     assert.deepEqual(t.targets.map((x) => x.id), ['jit', 'vault', 'opa', 'cloud', 'edr', 'graphql', 'inspect']);
     assert.deepEqual(t.targets.map((x) => x.number), [1, 2, 3, 4, 5, 6, 7]);
     for (const c of t.targets) {
-      assert.equal(c.chip, TARGET_CHIP); assert.equal(c.roadmapLine, ROADMAP_LINE); assert.equal(c.unverifiedLine, UNVERIFIED_LINE);
+      const expected = statusFor(c.id);
+      assert.equal(c.chip, expected.chip, c.id);
+      assert.equal(c.roadmapLine, expected.roadmapLine, c.id);
+      assert.equal(c.unverifiedLine, expected.unverifiedLine, c.id);
+      assert.equal(c.released, expected.released, c.id);
       assert.ok(c.labInvented.length >= 3 && c.idea.length > 40 && c.deck.length > 10, c.id);
-      assert.match(JSON.stringify(c), /Target, not shipped/);
+      if (expected.released) {
+        assert.match(JSON.stringify(c), /Released in 1\.14\.0/, c.id);
+        assert.ok(c.releaseNotesBlock && c.releaseNotesBlock.title.includes('1.14.0'), `${c.id} carries the release-notes block`);
+      } else {
+        assert.match(JSON.stringify(c), /Target, not shipped/, c.id);
+      }
     }
     assert.ok(t.fixtures.opa.rules.native.length && t.fixtures.cloud.fleet.length === 12);
   } finally { await lab.close(); }
@@ -151,6 +161,11 @@ test('every decision writes one stdout line without any input text, and a run re
     for (const l of lines) { assert.match(l, /^\d{4}-\d\d-\d\dT.* q4-targets-lab decision step=\S+ actor=\S+ result=(passed|stopped|unclear) run=run-1$/); assert.doesNotMatch(l, /flights|secret/); }
     const o = (await lab.get('/api/run-observability')).json;
     assert.ok(o.record); assert.equal(o.streams.length, 2);
+    assert.match(o.streams[0].streams, /this lab does not/);
+    assert.equal(o.streams[1].product, 'Any Q4 product');
+    assert.match(o.streams[1].lives, /this lab calls no product and has no log reader/);
+    assert.match(o.streams[1].streams, /no product logs are read or shipped by this lab/);
+    assert.doesNotMatch(JSON.stringify(o.streams), /none exists|no Q4 product exists/);
     assert.doesNotMatch(JSON.stringify(o.record), /"tag":"logged"/, 'nothing is called logged: the lab reads no log');
   } finally { await lab.close(); }
 });

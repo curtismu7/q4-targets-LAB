@@ -10,33 +10,33 @@
   - "---" on its own line separates one section from the next.
   - No slide is held longer than 10 seconds: keep each slide to about 40 words.
   - This repo is public: no host names, tenant ids, client ids or user names here.
-  - Every run here is simulated and every mechanic is the lab's own. These seven items are targets, not shipped: never write a sentence that reads as a product behaviour or a measurement.
+  - Every run here is simulated and every mechanic is the lab's own. Five deck items are still targets; two appear in the 1.14.0 release notes, UNVERIFIED on our tenant: never write a sentence that reads as a product behaviour or a measurement.
   - Live values go in {braces}, filled from the page by the Story wiring (storyWiring.js).
 -->
 
 # Opening Slide
 
 ## Header
-Seven Q4 2026 targets, previewed: not shipped
+Seven Q4 2026 deck items: two in 1.14.0, five still targets
 
 ## Title
-Seven Q4 2026 targets, previewed
+Seven Q4 2026 deck items, previewed
 
 ## Lead
-The deck lists seven items under "Coming in Q4 2026" and calls them targets, not commitments. Each card here is a mock preview with invented data.
+The deck lists seven items under "Coming in Q4 2026". Two now appear in the 1.14.0 release notes; five are still targets. Each card here is a mock preview with invented data.
 
 ## Column A: What this is
-- Seven targets, one card each
+- Seven deck items, one card each
 - Invented scenarios you can run
 - Every rule is the lab's own
 
 ## Column B: What it is not
-- Not shipped
+- Two released-note items, still UNVERIFIED here
 - Not run against a product
 - Nothing here is measured
 
 ## Verdict
-Targets, not commitments. UNVERIFIED: nothing here ran against a product.
+Two appear in the 1.14.0 release notes; five are targets, not commitments. Every preview is simulated and UNVERIFIED.
 
 ---
 
@@ -123,10 +123,10 @@ The page shows {verdict}. Switch the view and run again: the verdict is the ladd
 # Step: edr_intro
 
 ## Title
-Target 5: EDR and endpoint-management context
+Card 5: EDR and endpoint-management context
 
 ## Text
-The target: bring device and process context from existing tools into the decision. Four invented devices and three invented processes join identity and policy here.
+The 1.14.0 release notes describe Defender for Endpoint integration. This mock keeps the deck's device-context idea instead: four invented devices and three invented processes join identity and policy.
 
 ---
 
@@ -143,20 +143,20 @@ The page shows {verdict}. Switch the context off and run again to see the decisi
 # Step: graphql_intro
 
 ## Title
-Target 6: GraphQL-aware authorization
+Card 6: GraphQL field-level access
 
 ## Text
-The target: authorize the operation, not only the endpoint. One endpoint receives a query and a mutation; send both and compare the two rules.
+The 1.14.0 release notes describe field-level access. Three layers narrow allowed roots and union denied fields. The agent-key layer is the lab's assumption; the reader is a toy.
 
 ---
 
 # Step: graphql_run
 
 ## Title
-One endpoint, two operations
+A denied field refuses the whole document
 
 ## Text
-The page shows {verdict}. A rule that sees only the endpoint allows both; the operation-aware rule is the lab's own, and its reader is a toy, not a GraphQL parser.
+The page shows {verdict}. Edit a layer to deny one field: the whole document is refused, naming the field and deciding layer. Every rule is the lab's own, UNVERIFIED on our tenant.
 
 ---
 
@@ -196,8 +196,8 @@ You saw seven previews. Every scenario, rule and name was the lab's own, and not
 
 ## Column B: Also shown
 - Device context in a decision
-- An operation-aware GraphQL rule
+- Field-level GraphQL decisions
 - Inspection of speech and image text
 
 ## Verdict
-Not shipped, not measured. UNVERIFIED: nothing here ran against a product.
+Two release-note items, five targets. Every preview is simulated, UNVERIFIED, and nothing ran against a product.

@@ -42,9 +42,15 @@ test('story: the script walks the seven cards in order, an intro and a run each;
 test('story (rule 29): the first page the viewer sees has a header naming the demo', () => {
   const c = loadCaptions();
   assert.ok(c.opening.header && c.opening.header.length > 3);
-  assert.equal(c.opening.header, 'Seven Q4 2026 targets, previewed: not shipped');
-  assert.match(c.opening.verdict, /Targets, not commitments/);
-  assert.match(c.closing.verdict, /UNVERIFIED: nothing here ran against a product/);
+  assert.equal(c.opening.header, 'Seven Q4 2026 deck items: two in 1.14.0, five still targets');
+  assert.match(c.steps.edr_intro.text, /Defender/);
+  assert.match(c.steps.graphql_intro.text, /field-level access/);
+  assert.match(c.steps.graphql_intro.text, /agent-key layer.*lab's assumption/i);
+  assert.match(c.steps.graphql_run.text, /deny.*whole document/i);
+  assert.match(c.opening.verdict, /two appear in the 1\.14\.0 release notes; five are targets/i);
+  assert.match(c.closing.verdict, /Two release-note items, five targets/);
+  assert.match(c.closing.verdict, /UNVERIFIED/);
+  assert.match(c.closing.verdict, /nothing ran against a product/);
 });
 
 test('story: the wording never reads as a product behaviour or a measurement, and is public-safe', () => {

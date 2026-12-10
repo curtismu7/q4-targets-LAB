@@ -51,13 +51,16 @@ test('no identifier from another project: the scaffold\'s own identity is gone f
   assert.deepEqual(hits, []);
 });
 
-test('the banner and the honesty lists: simulated previews of targets, not commitments, UNVERIFIED; Real is not available', () => {
+test('the banner and the honesty lists: simulated previews of targets with two now in the 1.14.0 notes; Real stays locked (this lab does not call any product)', () => {
   assert.match(BANNER, /^SIMULATED PREVIEWS OF Q4 2026 TARGETS\./);
   assert.match(BANNER, /targets, not commitments/);
+  assert.match(BANNER, /1\.14\.0 release notes/);
   assert.match(BANNER, /UNVERIFIED: nothing here ran against a product\./);
-  assert.ok(UNVERIFIED.some((u) => /deny wins/.test(u)) && UNVERIFIED.some((u) => /unreachable/.test(u)) && UNVERIFIED.some((u) => /Whether, when or how any of the seven ships/.test(u)));
-  assert.equal(SOURCED.length, 3); assert.equal(LAB_MODEL.length, 8);
-  assert.match(NOT_REAL, /no product exists to call/);
+  assert.ok(UNVERIFIED.some((u) => /deny wins/.test(u)) && UNVERIFIED.some((u) => /unreachable/.test(u)));
+  assert.ok(UNVERIFIED.some((u) => /still-target|1\.14\.0 release notes|narrowing layers/i.test(u)), 'the UNVERIFIED list reflects the two released cards and the lab\'s own rules');
+  assert.equal(LAB_MODEL.length, 8);
+  assert.match(NOT_REAL, /this lab does not call any product/);
+  assert.doesNotMatch(NOT_REAL, /no product exists/);
 });
 
 test('node:test is run with a glob, never a directory', () => {

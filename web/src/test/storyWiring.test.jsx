@@ -69,6 +69,7 @@ describe("story steps", () => {
     expect(steps.find((s) => s.key === "opa_intro").prompt.press).toBe("[data-testid=run-opa]");
     const run = steps.find((s) => s.key === "jit_run");
     expect(run.live()).toEqual({ verdict: "REFUSED" });
+    expect(steps.find((s) => s.key === "graphql_run").target).toBe("[data-testid=verdict-graphql]");
     expect(readVerdict("vault")).toBeUndefined();
     document.body.innerHTML = "";
   });
@@ -87,6 +88,39 @@ describe("story in the page", () => {
     await waitFor(() => expect(document.documentElement.classList.contains("story-on")).toBe(true));
     await user.click(screen.getByTestId("story-toggle-demo"));
     await waitFor(() => expect(screen.queryByTestId("story-bar")).toBeNull());
+  });
+
+  it("GraphQL shows its result bubble after the run, anchored to the surviving verdict", { timeout: 45000 }, async () => {
+    const user = await ctx.mount();
+    await user.click(screen.getByTestId("story-toggle-story"));
+    await screen.findByTestId("story-bar");
+    const next = async () => {
+      await waitFor(() => expect(screen.getByTestId("story-next")).toBeEnabled());
+      await user.click(screen.getByTestId("story-next"));
+      await waitFor(() => expect(screen.getByTestId("story-msg")).toHaveTextContent(/Your turn: press the highlighted button|\d+ of \d+/));
+    };
+    for (const [index, id] of ["jit", "vault", "opa", "cloud", "edr"].entries()) {
+      if (screen.queryByTestId(`toggle-${id}`)?.getAttribute("aria-expanded") !== "true") await user.click(screen.getByTestId(`toggle-${id}`));
+      await screen.findByTestId(`run-${id}`, {}, { timeout: 10000 });
+      await user.click(screen.getByTestId(`run-${id}`));
+      await waitFor(() => expect(screen.getByTestId(`verdict-word-${id}`)).toBeInTheDocument());
+      await next();
+      // From the second card the run was pressed before Next: its already-drawn verdict is shown immediately, then one more Next opens the next card.
+      if (index > 0) await next();
+    }
+    if (screen.queryByTestId("toggle-graphql")?.getAttribute("aria-expanded") !== "true") await user.click(screen.getByTestId("toggle-graphql"));
+    await screen.findByTestId("run-graphql");
+    await user.click(screen.getByTestId("run-graphql"));
+    await waitFor(() => expect(screen.getByTestId("verdict-word-graphql")).toHaveTextContent("ALLOWED"));
+    await waitFor(() => expect(screen.getByTestId("story-next")).toBeEnabled(), { timeout: 10000 });
+    await user.click(screen.getByTestId("story-next"));
+    await waitFor(() => {
+      expect(document.querySelector(".story-bub")).toHaveTextContent("A denied field refuses the whole document");
+      expect(document.querySelector(".story-bub")).toHaveTextContent("ALLOWED");
+      expect(document.querySelector('[data-testid="verdict-graphql"]')).toBeInTheDocument();
+    });
+    expect(document.querySelector(".story-hl")).toBeInTheDocument();
+    expect(screen.queryByTestId("story-warn")).toBeNull();
   });
 });
 void render; void userEvent;

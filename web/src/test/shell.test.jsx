@@ -10,7 +10,7 @@ describe("the shell", () => {
     const user = await ctx.mount({ modal: true });
     const modal = await screen.findByTestId("mode-modal");
     expect(modal).toHaveAttribute("data-mode", "mock");
-    expect(modal).toHaveTextContent(/not shipped/); expect(modal).toHaveTextContent(/UNVERIFIED: nothing here ran against a product/); expect(modal).toHaveTextContent(/Targets, not commitments/);
+    expect(modal).toHaveTextContent(/Two now appear in the 1\.14\.0 release notes/); expect(modal).toHaveTextContent(/other five are still targets/); expect(modal).toHaveTextContent(/UNVERIFIED: nothing here ran against a product/);
     await user.click(screen.getByTestId("mode-modal-ok"));
     expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
@@ -26,7 +26,7 @@ describe("the shell", () => {
     const user = await ctx.mount();
     const real = screen.getByTestId("mode-real");
     expect(real).toHaveAttribute("aria-disabled", "true");
-    expect(real).toHaveAttribute("title", expect.stringMatching(/no product exists to call/));
+    expect(real).toHaveAttribute("title", expect.stringMatching(/this lab does not call any product/));
     await user.click(real);
     expect(screen.getByTestId("mode-mock")).toHaveAttribute("aria-pressed", "true");
     expect(ctx.lab.calls.filter((c) => c.path === "/api/mode")).toHaveLength(0);
@@ -40,7 +40,7 @@ describe("the shell", () => {
     expect(await screen.findByTestId("limits-sourced-list")).toHaveTextContent(/targets, not commitments/);
     expect(screen.getByTestId("limits-model-list")).toHaveTextContent(/lab clock/);
     expect(screen.getByTestId("limits-unverified-list")).toHaveTextContent(/deny wins/);
-    expect(screen.getByTestId("limits-real-reason")).toHaveTextContent(/no product exists to call/);
+    expect(screen.getByTestId("limits-real-reason")).toHaveTextContent(/this lab does not call any product/);
     await nav(user, "Stories");
     expect(await screen.findAllByTestId(/^story-S0\d$/)).toHaveLength(7);
     expect(screen.getByTestId("stories-for")).toHaveTextContent(AIRLINE.name);
@@ -66,9 +66,9 @@ describe("the shell", () => {
     expect((await screen.findAllByText(/Voice and image content inspection/)).length).toBeGreaterThan(0);
   });
 
-  it("the header says Target, not shipped; and typing a p in a text box never toggles presenter mode", async () => {
+  it("the header distinguishes the two released items from five targets; typing a p in a text box never toggles presenter mode", async () => {
     const user = await ctx.mount();
-    expect(document.querySelector(".shell-brand__tag")).toHaveTextContent("Targets, not shipped");
+    expect(document.querySelector(".shell-brand__tag")).toHaveTextContent("7 deck items: 2 in 1.14.0, 5 still targets");
     await user.click(screen.getByTestId("toggle-inspect"));
     const box = screen.getByTestId("inspect-text");
     await user.click(box); await user.type(box, "ppPP");
@@ -76,15 +76,16 @@ describe("the shell", () => {
     expect(screen.getByTestId("head-intro")).toBeInTheDocument();
   });
 
-  it("the modal line says Real is not available, not only the lock on the button", async () => {
+  it("the modal line says Real is locked by design, not only the lock on the button", async () => {
     await ctx.mount({ modal: true });
-    expect(await screen.findByTestId("mode-modal")).toHaveTextContent(/Real is not available: no product exists/);
+    expect(await screen.findByTestId("mode-modal")).toHaveTextContent(/Real: N\/A, locked by design: this lab does not call any product/);
   });
 
-  it("the version button opens this lab's own About, which says Target, not shipped", async () => {
+  it("the version button opens this lab's own About, which distinguishes two released items from five targets", async () => {
     const user = await ctx.mount();
     await user.click(screen.getByTestId("version"));
-    expect(await screen.findByTestId("about-text")).toHaveTextContent(/Target, not shipped/);
+    expect(await screen.findByTestId("about-text")).toHaveTextContent(/Two now appear in the 1\.14\.0 release notes/);
+    expect(await screen.findByTestId("about-text")).toHaveTextContent(/other five are still targets/);
   });
 
   it("a server that does not answer is a sentence with Try again, not a blank page", async () => {

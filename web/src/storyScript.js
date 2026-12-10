@@ -18,7 +18,7 @@ export const TARGET_IDS = ['jit', 'vault', 'opa', 'cloud', 'edr', 'graphql', 'in
 // press it. The next step waits for that run to end (run-done) and points at the verdict the page drew.
 const intro = (id) => ({ key: `${id}_intro`, type: 'bubble', trigger: 'load', target: RUN(id), prefer: 'below', open: id, prompt: { press: RUN(id) } });
 const run = (id) => ({
-  key: `${id}_run`, type: 'bubble', trigger: 'run-done', target: id === 'graphql' ? '[data-testid=graphql-pair]' : `[data-testid=verdict-${id}]`, prefer: 'above',
+  key: `${id}_run`, type: 'bubble', trigger: 'run-done', target: `[data-testid=verdict-${id}]`, prefer: 'above',
   live: { verdict: id },
 });
 

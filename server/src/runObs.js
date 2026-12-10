@@ -46,5 +46,5 @@ export const spanMs = (events, baseMs) => events.reduce((m, e) => Math.max(m, Da
 // Where a run leaves logs and where they could stream (rule 27: the README says the same). The lab reads no log and claims no product logged anything.
 export const STREAMS = Object.freeze([
   { product: 'This lab (stdout)', lives: 'one line per decision on the lab\'s standard output (docker logs)', streams: 'a collector could ship it to a log index; this lab does not' },
-  { product: 'Any Q4 product', lives: 'none exists: these are targets, so there are no product logs to read', streams: 'not applicable' },
+  { product: 'Any Q4 product', lives: 'no product logs read: this lab calls no product and has no log reader', streams: 'not applicable: no product logs are read or shipped by this lab' },
 ]);

@@ -10,7 +10,7 @@ export default function AboutDialog({ isOpen, onClose, info, version }) {
       {info && (
         <div className="about" data-testid="about-text">
           <h2>{visible(info.name || "Q4 Targets LAB")} {visible(version || "")}</h2>
-          <p>A Demo-tier lab. Mock only: seven mock previews with invented data and a lab clock. Nothing leaves this machine. <strong>Target, not shipped.</strong> Targets, not commitments.</p>
+          <p>A Demo-tier lab. Mock only: seven deck items, each a small mock preview with invented data and a lab clock. Two now appear in the 1.14.0 release notes; the other five are still targets. Nothing leaves this machine.</p>
           <p><strong>From the {visible(info.deckDate)} deck:</strong></p>
           <ul>{(info.sourced || []).map((t) => <li key={t}>{visible(t)}</li>)}</ul>
           <p>Everything else is this lab's own invention and UNVERIFIED: nothing here ran against a product. <a href="#limits" onClick={onClose} data-testid="about-limits-link">See the Limits page</a>.</p>

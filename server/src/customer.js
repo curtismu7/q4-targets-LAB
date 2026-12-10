@@ -21,7 +21,7 @@ export const CAST_SHORT = Object.freeze({ brand: 'castBrand', app: 'castApp', ta
 const IDENTIFIER_KEYS = new Set(['keyName']);
 const ID = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
-export const DEFAULTS = Object.freeze({ name: LAB_NAME, tagline: 'The seven Q4 2026 targets, previewed with invented data. Targets, not shipped.', vertical: DEFAULT_VERTICAL });
+export const DEFAULTS = Object.freeze({ name: LAB_NAME, tagline: 'Seven Q4 2026 deck items, previewed with invented data: two in the 1.14.0 release notes, five still targets.', vertical: DEFAULT_VERTICAL });
 
 const hasMarkup = (t) => /[<>]/.test(t) || /\{\{|\}\}/.test(t) || /:\/\/|@/.test(t);
 // C0/C1 controls and Unicode format characters (bidi overrides, zero-width) can make shown text differ from what it says.

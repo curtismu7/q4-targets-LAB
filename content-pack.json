@@ -20,9 +20,17 @@
     {
       "id": "target-not-shipped",
       "term": "Target, not shipped",
-      "definition": "The 2026-11-23 deck lists seven items as coming in Q4 2026 and calls them targets, not commitments. Every card in this lab carries this chip: nothing here is shipped, and nothing ran against a product.",
+      "definition": "Five cards keep this chip from the 2026-11-23 deck: targets, not commitments. Two other items appear in the 1.14.0 release notes and carry the released chip instead. Every preview is invented and nothing ran against a product.",
       "aliases": [
         "targets, not commitments"
+      ]
+    },
+    {
+      "id": "released-1-14",
+      "term": "Released in 1.14.0",
+      "definition": "The 1.14.0 release notes name EDR and GraphQL among the seven deck items. The two cards paraphrase the notes, still say UNVERIFIED on our tenant, and remain mock previews.",
+      "aliases": [
+        "Ping release note, 2026-12-05"
       ]
     },
     {
@@ -60,17 +68,17 @@
     {
       "id": "device-context",
       "term": "EDR and endpoint-management context",
-      "definition": "The target: device and process context from existing tools joins a decision. The lab's four devices, three processes and three rules are invented.",
+      "definition": "The 1.14.0 release notes name Microsoft Defender for Endpoint; this preview instead keeps the deck's device-and-process-context idea with four invented devices and three invented rules.",
       "aliases": [
         "EDR integration"
       ]
     },
     {
-      "id": "graphql-operation",
-      "term": "GraphQL-aware authorization",
-      "definition": "The target: authorize operations rather than only the endpoint. The lab's reader is a toy, not a GraphQL parser; anything it cannot read is refused.",
+      "id": "graphql-fields",
+      "term": "GraphQL field-level authorization",
+      "definition": "The console wording describes narrowing allowed-root-fields and unioned denied-fields: a deny anywhere refuses the whole call. The agent key is an additional narrowing layer and the lab's assumption.",
       "aliases": [
-        "operation-aware"
+        "field-level access"
       ]
     },
     {
@@ -166,7 +174,7 @@
         "href": "/#targets/edr"
       },
       "terms": [
-        "target-not-shipped",
+        "released-1-14",
         "device-context",
         "lab-invented"
       ],
@@ -174,16 +182,16 @@
     },
     {
       "id": "try-graphql",
-      "label": "S06: GraphQL-aware authorization: one endpoint, two operations",
-      "description": "The target: authorize the operation, not only the endpoint. In this preview a toy reader finds the operation type and the lab's rule allows the query and refuses the mutation. The reader is not a GraphQL parser.",
+      "label": "S06: GraphQL field-level authorization through narrowing layers",
+      "description": "The 1.14.0 release notes describe field-level access. In this preview three narrowing layers intersect allowed-root-fields and union denied-fields; a deny anywhere refuses the whole document and names the field and layer. The agent-key layer is the lab's assumption, and the reader is not a GraphQL parser.",
       "group": "try-it",
       "action": {
         "type": "route",
         "href": "/#targets/graphql"
       },
       "terms": [
-        "target-not-shipped",
-        "graphql-operation",
+        "released-1-14",
+        "graphql-fields",
         "lab-invented"
       ],
       "story": "S06"
@@ -207,7 +215,7 @@
     {
       "id": "concept-limits",
       "label": "What the deck says and what the lab invented",
-      "description": "The deck's seven items, the lab's own mechanics and the list of what is UNVERIFIED. Real mode is not available: no product exists.",
+      "description": "Seven deck items: two now in the 1.14.0 release notes, five still targets, with the lab's own mechanics and UNVERIFIED list. Real: N/A, locked by design.",
       "group": "concept",
       "action": {
         "type": "route",
@@ -215,6 +223,7 @@
       },
       "terms": [
         "target-not-shipped",
+        "released-1-14",
         "lab-invented"
       ]
     },
@@ -232,7 +241,7 @@
   "diagrams": [
     {
       "id": "q4-targets",
-      "label": "Seven Q4 2026 targets beside one gateway decision (previews, not shipped)",
+      "label": "Seven Q4 2026 deck items: two in 1.14.0, five still targets",
       "href": "/#diagram",
       "mode": "mock"
     }
@@ -270,8 +279,8 @@
     },
     {
       "id": "S06",
-      "title": "GraphQL-aware authorization: one endpoint, two operations",
-      "say": "The target: authorize the operation, not only the endpoint. In this preview a toy reader finds the operation type and the lab's rule allows the query and refuses the mutation. The reader is not a GraphQL parser.",
+      "title": "GraphQL field-level authorization through narrowing layers",
+      "say": "The 1.14.0 release notes describe field-level access. In this preview three narrowing layers intersect allowed-root-fields and union denied-fields; a deny anywhere refuses the whole document and names the field and layer. The agent-key layer is the lab's assumption, and the reader is not a GraphQL parser.",
       "file": "server/src/data/stories/S06-graphql-operation.json"
     },
     {
